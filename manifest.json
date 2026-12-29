@@ -1,0 +1,25 @@
+{
+  "name": "LOGISTIK OM ELEKTRIKAL - PT IAS Support Indonesia",
+  "short_name": "Logistik OM",
+  "description": "Aplikasi Manajemen Stok Barang & Material Request OM Elektrikal BSH (CGK)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#4e73df",
+  "icons": [
+    {
+      "src": "assets/img/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/img/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

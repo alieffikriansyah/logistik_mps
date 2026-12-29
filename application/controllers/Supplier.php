@@ -7,6 +7,10 @@ class Supplier extends CI_Controller
     {
         parent::__construct();
         cek_login();
+        if (!is_admin()) {
+            set_pesan('Akses ditolak! Halaman ini khusus Admin.', false);
+            redirect('barang');
+        }
 
         $this->load->model('Admin_model', 'admin');
         $this->load->library('form_validation');

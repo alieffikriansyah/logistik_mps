@@ -31,6 +31,11 @@ class Barang extends CI_Controller
 
     public function stok_minimum()
     {
+        if (!is_admin()) {
+            set_pesan('Akses ditolak! Halaman ini khusus Admin.', false);
+            redirect('barang');
+        }
+
         $data['title'] = "Barang Kurang Stok";
         
         // Ambil parameter filter dari URL
@@ -48,6 +53,11 @@ class Barang extends CI_Controller
 
     public function export_excel_stok_minimum()
     {
+        if (!is_admin()) {
+            set_pesan('Akses ditolak! Halaman ini khusus Admin.', false);
+            redirect('barang');
+        }
+
         $jenis_filter = $this->input->get('jenis_filter');
         $data['barang'] = $this->admin->getBarangKurangStok($jenis_filter);
         $data['selected_jenis'] = $jenis_filter;

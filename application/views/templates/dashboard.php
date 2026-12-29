@@ -9,6 +9,14 @@
 
     <title><?= $title; ?> | LOGISTIK MPS</title>
 
+    <!-- PWA -->
+    <link rel="manifest" href="<?= base_url('manifest.json'); ?>">
+    <meta name="theme-color" content="#4e73df">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Logistik OM">
+    <link rel="apple-touch-icon" href="<?= base_url('assets/img/pwa-192.png'); ?>">
+
     <!-- Custom fonts for this template-->
     <link href="<?= base_url(); ?>assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link href="<?= base_url(); ?>assets/css/fonts.min.css" rel="stylesheet">
@@ -134,6 +142,13 @@
             </a>
         </li>
 
+        <li class="nav-item">
+            <a class="nav-link" href="<?= base_url('mr_region'); ?>">
+                <i class="fas fa-fw fa-file-invoice-dollar"></i>
+                <span>MR Region</span>
+            </a>
+        </li>
+
          <li class="nav-item">
             <a class="nav-link" href="<?= base_url('bast'); ?>">
                 <i class="fas fa-fw fa-bookmark"></i>
@@ -187,21 +202,12 @@
             Menu Utama
         </div>
 
-        <!-- Nav Item - Barang -->
+        <!-- Nav Item - Data Barang (Read-only) -->
         <li class="nav-item">
-            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseMasterUser" aria-expanded="true" aria-controls="collapseMasterUser">
+            <a class="nav-link" href="<?= base_url('barang'); ?>">
                 <i class="fas fa-fw fa-box"></i>
-                <span>Barang</span>
+                <span>Data Barang</span>
             </a>
-            <div id="collapseMasterUser" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-                <div class="bg-light py-2 collapse-inner rounded">
-                    <h6 class="collapse-header">Master Barang:</h6>
-                    <a class="collapse-item" href="<?= base_url('satuan'); ?>">Satuan Barang</a>
-                    <a class="collapse-item" href="<?= base_url('jenis'); ?>">Jenis Barang</a>
-                    <a class="collapse-item" href="<?= base_url('barang'); ?>">Data Barang</a>
-                    <a class="collapse-item" href="<?= base_url('barang/stok_minimum'); ?>">Barang Kurang Stok</a>
-                </div>
-            </div>
         </li>
 
         <!-- Nav Item - Material Request -->
@@ -699,6 +705,16 @@ $(document).ready(function() {
     height: calc(2.25rem + 2px);
 }
 </style>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('<?= base_url('sw.js'); ?>').catch(function(err) {
+                console.warn('ServiceWorker registration failed:', err);
+            });
+        });
+    }
+</script>
 
 </body>
 
