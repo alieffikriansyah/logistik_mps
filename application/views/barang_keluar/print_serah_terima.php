@@ -15,6 +15,10 @@
             border-bottom: 2px solid #000;
             padding-bottom: 10px;
         }
+        .logo {
+            height: 80px;
+            margin-bottom: 10px;
+        }
         .company-name {
             font-size: 16px;
             font-weight: bold;
@@ -85,11 +89,17 @@
 </head>
 <body>
     <div class="header">
-        <div class="company-name">PT. EXAMPLE COMPANY</div>
-        <div>Jl. Contoh Alamat No. 123, Jakarta</div>
-        <div>Telp: (021) 123-4567 | Email: info@company.com</div>
-        
-        <div class="document-title">BERITA ACARA SERAH TERIMA BARANG</div>
+        <!-- Logo -->
+        <?php 
+        $logo_path = FCPATH . 'assets/uploads/ias.png';
+        if (file_exists($logo_path)) : 
+        ?>
+            <img src="<?= base_url('assets/uploads/ias.png'); ?>" alt="Logo Perusahaan" class="logo">
+        <?php endif; ?>
+
+        <div class="company-name">PT IAS SUPPORT INDONESIA</div>
+        <div class="company-name">Operation & Maintenance Electrical BSH (CGK)</div>
+        <div class="document-title">BERITA ACARA SERAH TERIMA (BAST)</div>
     </div>
 
     <?php if ($transaksi): ?>
@@ -156,14 +166,14 @@
         <div class="signature-box">
             <div>Yang Menyerahkan,</div>
             <div class="signature-line"></div>
-            <div>(_______________________)</div>
+            <div><?= !empty($transaksi['nama_user']) ? $transaksi['nama_user'] : 'Admin Logistik' ?></div>
             <div>Gudang/Admin</div>
         </div>
         
         <div class="signature-box">
             <div>Yang Menerima,</div>
             <div class="signature-line"></div>
-            <div>(_______________________)</div>
+            <div><?= !empty($transaksi['nama_pic']) ? $transaksi['nama_pic'] : '(_______________________)' ?></div>
             <div>PIC Unit <?= strtoupper($transaksi['unit']) ?></div>
         </div>
     </div>

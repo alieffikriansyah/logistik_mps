@@ -125,14 +125,8 @@
         <?php endif; ?>
         
         <div class="company-name">PT IAS SUPPORT INDONESIA</div>
-        <div class="company-name">Operation & Maintenance Elektrikal</div>
-        <div class="company-name">Bandara International Soekarno Hatta (CGK)</div>
-        <div>Jl. C3 Jl. Raya Bandara Soekarno Hatta, RT.001/RW.010</div>
-        <div>RT.001/RW.010, Pajang, Kec. Benda, Kota Tangerang, Banten 15126</div>
-       
-        
+        <div class="company-name">Operation & Maintenance Electrical BSH (CGK)</div>
         <div class="document-title">BERITA ACARA SERAH TERIMA (BAST)</div>
-    
     </div>
 
     <?php if ($bast && !empty($bast_details)): ?>

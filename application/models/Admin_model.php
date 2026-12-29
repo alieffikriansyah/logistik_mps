@@ -89,11 +89,12 @@ class Admin_model extends CI_Model
 
    public function getBarangKeluarById($id)
 {
-    $this->db->select('bk.*, b.nama_barang, b.id_barang, b.foto_barang, s.nama_satuan, j.nama_jenis');
+    $this->db->select('bk.*, b.nama_barang, b.id_barang, b.foto_barang, s.nama_satuan, j.nama_jenis, u.nama as nama_user');
     $this->db->from('barang_keluar bk');
     $this->db->join('barang b', 'bk.barang_id = b.id_barang');
     $this->db->join('satuan s', 'b.satuan_id = s.id_satuan');
     $this->db->join('jenis j', 'b.jenis_id = j.id_jenis');
+    $this->db->join('user u', 'bk.user_id = u.id_user', 'left');
     $this->db->where('bk.id_barang_keluar', $id);
     return $this->db->get()->row_array();
 }

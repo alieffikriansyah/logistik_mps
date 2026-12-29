@@ -22,7 +22,7 @@
             </div>
             <div class="card-body">
                 <?= $this->session->flashdata('pesan'); ?>
-                <?= form_open('', [], ['id_barang_keluar' => $id_barang_keluar, 'user_id' => $this->session->userdata('login_session')['user']]); ?>
+                <?= form_open('', [], ['id_barang_keluar' => $id_barang_keluar]); ?>
                 <div class="row form-group">
                     <label class="col-md-4 text-md-right" for="id_barang_keluar">ID Transaksi Barang Keluar</label>
                     <div class="col-md-4">
@@ -76,6 +76,24 @@
                             <input name="nama_pic" id="nama_pic" type="text" class="form-control" placeholder="PIC .....">
                         </div>
                         <?= form_error('nama_pic', '<small class="text-danger">', '</small>'); ?>
+                    </div>
+                </div>
+                <div class="row form-group">
+                    <label class="col-md-4 text-md-right" for="user_id">Admin</label>
+                    <div class="col-md-5">
+                        <select name="user_id" id="user_id" class="custom-select">
+                            <option value="" disabled <?= set_select('user_id', '', empty($this->session->userdata('login_session')['user'])); ?>>Pilih Admin</option>
+                            <?php $current_user = $this->session->userdata('login_session')['user']; ?>
+                            <?php foreach ($admins as $a) : ?>
+                                <option
+                                    value="<?= $a['id_user'] ?>"
+                                    <?= set_select('user_id', $a['id_user'], $current_user == $a['id_user']) ?>
+                                >
+                                    <?= $a['nama'] ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <?= form_error('user_id', '<small class="text-danger">', '</small>'); ?>
                     </div>
                 </div>
                 <div class="row form-group">
